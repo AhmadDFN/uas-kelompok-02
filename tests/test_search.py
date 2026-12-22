@@ -1,0 +1,37 @@
+import math
+import unittest
+
+from src.model import Document, SearchEngine
+from src.preprocessing import tokenize
+
+
+def document(identifier, title, body=""):
+    return Document(identifier, title, body, "uji", "simulasi", "demo", "simulasi")
+
+
+class SearchTest(unittest.TestCase):
+    def test_tokenizer_keeps_negation(self):
+        self.assertEqual(tokenize("Belum dan TIDAK, 2026!"), ["belum", "tidak", "2026"])
+
+    def test_query_without_matches(self):
+        engine = SearchEngine([document("D001", "Unggah berkas")])
+        self.assertEqual(engine.search("   "), [])
+        self.assertEqual(engine.search("termometer"), [])
+
+    def test_rank_ignores_zero_and_breaks_ties_by_id(self):
+        engine = SearchEngine([document("D002", "unggah"), document("D001", "unggah"),
+                               document("D003", "jadwal")])
+        hits = engine.search("unggah")
+        self.assertEqual([hit.document.id for hit in hits], ["D001", "D002"])
+        self.assertTrue(all(hit.score > 0 for hit in hits))
+
+    def test_manual_example(self):
+        engine = SearchEngine([document("D001", "unggah berkas"), document("D002", "unggah"),
+                               document("D003", "jadwal")])
+        hits = engine.search("unggah")
+        self.assertEqual([hit.document.id for hit in hits], ["D002", "D001"])
+        idf_unggah = 1 + math.log(4 / 3)
+        idf_berkas = 1 + math.log(2)
+        self.assertAlmostEqual(hits[0].score, 1, delta=1e-9)
+        self.assertAlmostEqual(hits[1].score, idf_unggah / math.hypot(idf_unggah, idf_berkas),
+                               delta=1e-9)

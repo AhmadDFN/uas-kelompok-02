@@ -1,0 +1,17 @@
+query_id,skenario,tp,fp,fn,tn
+Q01,kata_kunci,1,3,0,16
+Q02,kata_kunci,2,2,0,16
+Q03,kata_kunci,1,0,0,19
+Q04,kata_kunci,1,4,0,15
+Q05,kata_kunci,1,0,0,19
+Q06,parafrasa,1,3,0,16
+Q07,parafrasa,1,3,0,16
+Q08,parafrasa,1,1,0,18
+Q09,parafrasa,1,2,0,17
+Q10,parafrasa,1,4,1,14
+Q11,luar_cakupan,0,0,0,20
+Q12,luar_cakupan,0,0,0,20
+Q13,luar_cakupan,0,2,0,18
+Q14,luar_cakupan,0,0,0,20
+Q15,luar_cakupan,0,1,0,19
+TOTAL,semua,11,25,1,263
