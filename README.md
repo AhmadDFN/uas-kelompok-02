@@ -4,11 +4,13 @@ Proyek UAS Kecerdasan Buatan Dasar, **Topik 6 — Pengembangan Mini Search Engin
 
 ## Identitas kelompok
 
-| Keterangan | Isian sebelum pengumpulan |
-| --- | --- |
-| Kelompok | Nama kelompok |
-| Kelas | Kelas |
-| Anggota | Nama dan NIM setiap anggota |
+**KELOMPOK 2 · Kelas 5A**
+
+| No. | Nama Anggota | NIM |
+| --- | --- | --- |
+| 1 | Ahmad Dany FN | 2605101063L |
+| 2 | Anjar Priyo Tri Jatmiko | 2605101065L |
+| 3 | Yehoshua Yohan Ary Anando | 2605101068L |
 
 ## Studi kasus
 
@@ -131,6 +133,8 @@ Confusion matrix menghitung keputusan pada setiap pasangan kueri dan dokumen kor
 
 | Lokasi | Isi |
 | --- | --- |
+| `README.md` | Dokumentasi proyek, metode, cara menjalankan program, dan analisis hasil. |
+| `requirements.txt` | Daftar dependensi Python beserta versi yang digunakan. |
 | `dataset/` | Korpus, kueri uji, label relevansi, dan catatan sumber. |
 | `src/` | Preprocessing, model pencarian, evaluasi, dan aplikasi Streamlit. |
 | `results/` | CSV peringkat, pengujian, dan confusion matrix serta satu grafik gabungan. |
