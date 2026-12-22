@@ -13,7 +13,9 @@ SCENARIO_NAMES = {
     "kata_kunci": "Kata kunci",
     "parafrasa": "Parafrasa",
     "luar_cakupan": "Luar cakupan",
+    "belum_tersedia": "Informasi belum tersedia",
 }
+NO_ANSWER_SCENARIOS = {"luar_cakupan", "belum_tersedia"}
 METRICS = ("precision_at_5", "recall_at_5", "f1_at_5")
 TOP_K = 5
 
@@ -39,6 +41,8 @@ def validate_inputs(
     queries: list[dict[str, str]], labels: list[dict[str, str]], doc_ids: set[str],
 ) -> dict[str, set[str]]:
     queries_by_id = {row["query_id"]: row for row in queries}
+    if not queries:
+        raise ValueError("Daftar kueri kosong.")
     if len(queries_by_id) != len(queries):
         raise ValueError("Ditemukan ID kueri ganda.")
     relevant = {query_id: set() for query_id in queries_by_id}
@@ -53,7 +57,7 @@ def validate_inputs(
         scenario = row["skenario"]
         if scenario not in SCENARIO_NAMES or not row["query"].strip():
             raise ValueError(f"Kueri atau skenario tidak valid: {query_id}")
-        if bool(relevant[query_id]) != (scenario != "luar_cakupan"):
+        if bool(relevant[query_id]) != (scenario not in NO_ANSWER_SCENARIOS):
             raise ValueError(f"Penilaian relevansi tidak sesuai skenario: {query_id}")
     return relevant
 
@@ -70,8 +74,8 @@ def summarize(rows: list[dict]) -> dict:
     return {
         "jumlah_kueri": len(rows),
         "kueri_berlabel": len(labeled),
-        "luar_cakupan_dengan_hasil": sum(
-            row["status"] == "hasil_di_luar_cakupan" for row in rows
+        "tanpa_label_dengan_hasil": sum(
+            row["jumlah_hasil"] > 0 for row in rows if not row["jumlah_relevan"]
         ),
         **{metric: round(mean(row[metric] for row in labeled), 6) if labeled else None
            for metric in METRICS},
@@ -147,7 +151,7 @@ def evaluate(dataset_dir: Path, output_dir: Path) -> list[dict]:
         if relevance:
             status = "kueri_berlabel"
         else:
-            status = "hasil_di_luar_cakupan" if found else "tanpa_hasil_di_luar_cakupan"
+            status = "hasil_tanpa_label" if found else "arahan_website_ptsp"
         results.append({
             **query, "jumlah_hasil": len(found), "jumlah_relevan": len(relevance),
             "true_positives": counts["tp"], "status": status,

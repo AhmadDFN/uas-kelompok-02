@@ -1,16 +1,66 @@
-"query_id","skenario","query"
-"Q01","kata_kunci","luar kota"
-"Q02","kata_kunci","Program Unggulan Reguler"
-"Q03","kata_kunci","syarat KK akta"
-"Q04","kata_kunci","lokasi madrasah"
-"Q05","kata_kunci","kode OTP belum masuk"
-"Q06","parafrasa","Apakah anak dari kabupaten lain boleh mendaftar?"
-"Q07","parafrasa","Bisa memilih dua pilihan kelas sekaligus?"
-"Q08","parafrasa","Ponsel lama hilang dan nomor WA sudah mati"
-"Q09","parafrasa","Panitia meminta saya mengganti file yang dikembalikan"
-"Q10","parafrasa","Di mana saya bisa meminta pertolongan saat mengisi formulir?"
-"Q11","luar_cakupan","resep rendang"
-"Q12","luar_cakupan","kurs rupiah yen"
-"Q13","luar_cakupan","jadwal pertandingan sepak bola"
-"Q14","luar_cakupan","biaya pembuatan paspor"
-"Q15","luar_cakupan","cara mendaftar lomba robotika"
+query_id,skenario,query
+Q01,kata_kunci,pendaftaran luar Kota Madiun
+Q02,kata_kunci,beda Program Unggulan dan Reguler
+Q03,kata_kunci,KK akta kelahiran wajib
+Q04,kata_kunci,alamat MIN 1 Kota Madiun
+Q05,kata_kunci,kode OTP belum masuk
+Q06,parafrasa,Apakah anak dari kabupaten lain boleh mendaftar?
+Q07,parafrasa,Bisa memilih dua pilihan kelas sekaligus?
+Q08,parafrasa,HP lama hilang dan nomor WhatsApp saya sudah tidak aktif. Harus bagaimana?
+Q09,parafrasa,Panitia mengembalikan berkas saya. Bagaimana cara memperbaikinya?
+Q10,parafrasa,Saya kesulitan mengisi formulir. Bisa hubungi nomor WhatsApp PTSP yang mana?
+Q11,parafrasa,Di website resmi mana saya bisa melihat informasi MIN 1 Kota Madiun?
+Q12,parafrasa,Saya sudah dapat bukti pengiriman. Apakah anak saya sudah diterima?
+Q13,luar_cakupan,Kapan jadwal pertandingan sepak bola Kota Madiun?
+Q14,luar_cakupan,Bagaimana cara mendaftar SMP negeri di Kota Madiun?
+Q15,luar_cakupan,Bagaimana cara mendaftar lomba robotika?
+Q16,parafrasa,Apakah saudara kandung bisa memakai nomor wali yang sama?
+Q17,parafrasa,Apa yang perlu diperiksa jika unggah berkas gagal?
+Q18,parafrasa,Bagaimana cara mengisi alamat dan memilih wilayah?
+Q19,parafrasa,Saya lupa kata sandi akun. Bagaimana cara memulihkannya?
+Q20,parafrasa,Bagaimana meninjau isian dan persetujuan wali sebelum mengirim?
+Q21,parafrasa,Dokumen asli apa yang perlu disiapkan sebelum wawancara?
+Q22,parafrasa,Kapan tanggal buka pendaftaran jalur Umum?
+Q23,parafrasa,Berapa kapasitas program Unggulan periode ini?
+Q24,parafrasa,Berapa batas ukuran file KK?
+Q25,parafrasa,saya bingung alur mendaftar bagaimana ?
+Q26,parafrasa,pendaftaran kapan
+Q27,parafrasa,cara bikin akun
+Q28,parafrasa,OTP tidak terkirim
+Q29,parafrasa,apa itu OTP?
+Q30,parafrasa,Bagaimana kalau OTP sudah kedaluwarsa?
+Q31,parafrasa,NIK anak sudah terdaftar
+Q32,parafrasa,Bagaimana ganti nomor jika nomor lama masih aktif?
+Q33,parafrasa,Password awal didapat dari mana?
+Q34,parafrasa,Kalau masih draf sudah terdaftar belum?
+Q35,parafrasa,Usia calon murid dihitung dari tanggal apa?
+Q36,parafrasa,Kenapa perlu persetujuan WhatsApp?
+Q37,parafrasa,Bagaimana daftar online dari awal sampai kirim?
+Q38,parafrasa,PPDBM buka kapan?
+Q39,parafrasa,Apakah ada batas usia minimal untuk mendaftar?
+Q40,parafrasa,Apa yang dibawa saat wawancara?
+Q41,kata_kunci,periode PPDBM 2027/2028
+Q42,kata_kunci,jalur prestasi undangan umum
+Q43,kata_kunci,kuota kelas unggulan reguler
+Q44,kata_kunci,biaya pendaftaran gratis
+Q45,kata_kunci,ukuran file prestasi undangan
+Q46,parafrasa,Untuk tahun ajaran berapa pendaftaran ini?
+Q47,parafrasa,Jalur apa saja yang tersedia tahun ini?
+Q48,parafrasa,Apa tambahan syarat untuk jalur undangan?
+Q49,parafrasa,Berapa daya tampung kelas Unggulan dan Reguler?
+Q50,parafrasa,"Anak dari luar kota boleh daftar, ada zonasi tidak?"
+Q51,parafrasa,Apakah ada syarat umur masuk?
+Q52,parafrasa,Wawancara reguler dan unggulan berapa kali?
+Q53,parafrasa,Apakah jumlah pendaftar dibatasi?
+Q54,parafrasa,Berapa biaya untuk mendaftar?
+Q55,parafrasa,Apakah nomor WhatsApp harus aktif saat buat akun?
+Q56,parafrasa,Dokumen pendaftaran apa saja yang disiapkan?
+Q57,parafrasa,Berapa batas ukuran file berkas pendaftaran?
+Q58,parafrasa,Kalau data salah setelah dikirim bisa diedit sendiri?
+Q59,parafrasa,"Saya tidak bisa daftar online, ke mana minta bantuan?"
+Q60,parafrasa,Apa alamat website PPDBM yang akan dibuka?
+Q61,parafrasa,Kapan jadwal jalur undangan dibuka?
+Q62,parafrasa,Bagaimana bukti bahwa pendaftaran sudah disetujui?
+Q63,parafrasa,Website PPDBM sudah bisa dibuka belum?
+Q64,parafrasa,Kalau berkas prestasi undangan lebih dari 5 MB bagaimana?
+Q65,parafrasa,Apakah berkas prestasi dijadikan satu PDF?

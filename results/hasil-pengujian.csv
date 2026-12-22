@@ -1,16 +1,66 @@
 query_id,skenario,query,jumlah_hasil,jumlah_relevan,true_positives,status,precision_at_5,recall_at_5,f1_at_5
-Q01,kata_kunci,luar kota,4,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
-Q02,kata_kunci,Program Unggulan Reguler,4,2,2,kueri_berlabel,0.4,1.0,0.5714285714285715
-Q03,kata_kunci,syarat KK akta,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
-Q04,kata_kunci,lokasi madrasah,5,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q01,kata_kunci,pendaftaran luar Kota Madiun,3,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q02,kata_kunci,beda Program Unggulan dan Reguler,2,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q03,kata_kunci,KK akta kelahiran wajib,2,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q04,kata_kunci,alamat MIN 1 Kota Madiun,4,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
 Q05,kata_kunci,kode OTP belum masuk,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
-Q06,parafrasa,Apakah anak dari kabupaten lain boleh mendaftar?,4,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
-Q07,parafrasa,Bisa memilih dua pilihan kelas sekaligus?,4,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
-Q08,parafrasa,Ponsel lama hilang dan nomor WA sudah mati,2,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
-Q09,parafrasa,Panitia meminta saya mengganti file yang dikembalikan,3,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
-Q10,parafrasa,Di mana saya bisa meminta pertolongan saat mengisi formulir?,5,2,1,kueri_berlabel,0.2,0.5,0.28571428571428575
-Q11,luar_cakupan,resep rendang,0,0,0,tanpa_hasil_di_luar_cakupan,,,
-Q12,luar_cakupan,kurs rupiah yen,0,0,0,tanpa_hasil_di_luar_cakupan,,,
-Q13,luar_cakupan,jadwal pertandingan sepak bola,2,0,0,hasil_di_luar_cakupan,,,
-Q14,luar_cakupan,biaya pembuatan paspor,0,0,0,tanpa_hasil_di_luar_cakupan,,,
-Q15,luar_cakupan,cara mendaftar lomba robotika,1,0,0,hasil_di_luar_cakupan,,,
+Q06,parafrasa,Apakah anak dari kabupaten lain boleh mendaftar?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q07,parafrasa,Bisa memilih dua pilihan kelas sekaligus?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q08,parafrasa,HP lama hilang dan nomor WhatsApp saya sudah tidak aktif. Harus bagaimana?,1,2,1,kueri_berlabel,0.2,0.5,0.28571428571428575
+Q09,parafrasa,Panitia mengembalikan berkas saya. Bagaimana cara memperbaikinya?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q10,parafrasa,Saya kesulitan mengisi formulir. Bisa hubungi nomor WhatsApp PTSP yang mana?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q11,parafrasa,Di website resmi mana saya bisa melihat informasi MIN 1 Kota Madiun?,5,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q12,parafrasa,Saya sudah dapat bukti pengiriman. Apakah anak saya sudah diterima?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q13,luar_cakupan,Kapan jadwal pertandingan sepak bola Kota Madiun?,0,0,0,arahan_website_ptsp,,,
+Q14,luar_cakupan,Bagaimana cara mendaftar SMP negeri di Kota Madiun?,0,0,0,arahan_website_ptsp,,,
+Q15,luar_cakupan,Bagaimana cara mendaftar lomba robotika?,0,0,0,arahan_website_ptsp,,,
+Q16,parafrasa,Apakah saudara kandung bisa memakai nomor wali yang sama?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q17,parafrasa,Apa yang perlu diperiksa jika unggah berkas gagal?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q18,parafrasa,Bagaimana cara mengisi alamat dan memilih wilayah?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q19,parafrasa,Saya lupa kata sandi akun. Bagaimana cara memulihkannya?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q20,parafrasa,Bagaimana meninjau isian dan persetujuan wali sebelum mengirim?,2,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q21,parafrasa,Dokumen asli apa yang perlu disiapkan sebelum wawancara?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q22,parafrasa,Kapan tanggal buka pendaftaran jalur Umum?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q23,parafrasa,Berapa kapasitas program Unggulan periode ini?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q24,parafrasa,Berapa batas ukuran file KK?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q25,parafrasa,saya bingung alur mendaftar bagaimana ?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q26,parafrasa,pendaftaran kapan,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q27,parafrasa,cara bikin akun,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q28,parafrasa,OTP tidak terkirim,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q29,parafrasa,apa itu OTP?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q30,parafrasa,Bagaimana kalau OTP sudah kedaluwarsa?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q31,parafrasa,NIK anak sudah terdaftar,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q32,parafrasa,Bagaimana ganti nomor jika nomor lama masih aktif?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q33,parafrasa,Password awal didapat dari mana?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q34,parafrasa,Kalau masih draf sudah terdaftar belum?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q35,parafrasa,Usia calon murid dihitung dari tanggal apa?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q36,parafrasa,Kenapa perlu persetujuan WhatsApp?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q37,parafrasa,Bagaimana daftar online dari awal sampai kirim?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q38,parafrasa,PPDBM buka kapan?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q39,parafrasa,Apakah ada batas usia minimal untuk mendaftar?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q40,parafrasa,Apa yang dibawa saat wawancara?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q41,kata_kunci,periode PPDBM 2027/2028,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q42,kata_kunci,jalur prestasi undangan umum,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q43,kata_kunci,kuota kelas unggulan reguler,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q44,kata_kunci,biaya pendaftaran gratis,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q45,kata_kunci,ukuran file prestasi undangan,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q46,parafrasa,Untuk tahun ajaran berapa pendaftaran ini?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q47,parafrasa,Jalur apa saja yang tersedia tahun ini?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q48,parafrasa,Apa tambahan syarat untuk jalur undangan?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q49,parafrasa,Berapa daya tampung kelas Unggulan dan Reguler?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q50,parafrasa,"Anak dari luar kota boleh daftar, ada zonasi tidak?",1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q51,parafrasa,Apakah ada syarat umur masuk?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q52,parafrasa,Wawancara reguler dan unggulan berapa kali?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q53,parafrasa,Apakah jumlah pendaftar dibatasi?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q54,parafrasa,Berapa biaya untuk mendaftar?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q55,parafrasa,Apakah nomor WhatsApp harus aktif saat buat akun?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q56,parafrasa,Dokumen pendaftaran apa saja yang disiapkan?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q57,parafrasa,Berapa batas ukuran file berkas pendaftaran?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q58,parafrasa,Kalau data salah setelah dikirim bisa diedit sendiri?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q59,parafrasa,"Saya tidak bisa daftar online, ke mana minta bantuan?",1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q60,parafrasa,Apa alamat website PPDBM yang akan dibuka?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q61,parafrasa,Kapan jadwal jalur undangan dibuka?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q62,parafrasa,Bagaimana bukti bahwa pendaftaran sudah disetujui?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q63,parafrasa,Website PPDBM sudah bisa dibuka belum?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q64,parafrasa,Kalau berkas prestasi undangan lebih dari 5 MB bagaimana?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337
+Q65,parafrasa,Apakah berkas prestasi dijadikan satu PDF?,1,1,1,kueri_berlabel,0.2,1.0,0.33333333333333337

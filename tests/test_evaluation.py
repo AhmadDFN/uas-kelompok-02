@@ -14,6 +14,10 @@ class EvaluationTest(unittest.TestCase):
     def test_no_relevant_documents(self):
         self.assertIsNone(metrics_at_five(["D001"], set()))
 
+    def test_accepts_unanswered_ppdbm_as_a_distinct_scenario(self):
+        queries = [{"query_id": "Q01", "skenario": "belum_tersedia", "query": "kuota"}]
+        self.assertEqual(validate_inputs(queries, [], {"D001"}), {"Q01": set()})
+
     def test_confusion_matrix_counts_only_actual_documents(self):
         corpus = {"D001", "D002", "D003", "D004"}
         self.assertEqual(confusion_counts({"D001", "D002"}, {"D001", "D003"}, corpus),

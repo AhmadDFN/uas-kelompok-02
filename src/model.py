@@ -7,6 +7,10 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from src.preprocessing import tokenize
 
+MIN_QUERY_COVERAGE = 0.5
+MIN_COSINE_SCORE = 0.18
+UNSUPPORTED_QUERY_TERMS = frozenset({"gelombang", "smp", "mts", "sma", "smk"})
+
 
 @dataclass(frozen=True)
 class Document:
@@ -17,12 +21,14 @@ class Document:
     sumber: str
     periode: str
     status: str
+    padanan_pertanyaan: str = ""
 
 
 @dataclass(frozen=True)
 class SearchHit:
     document: Document
     score: float
+    guided: bool = False
 
 
 def load_documents(path: Path) -> list[Document]:
@@ -41,9 +47,16 @@ class SearchEngine:
         self.vectorizer = TfidfVectorizer(
             analyzer=tokenize, norm="l2", smooth_idf=True, sublinear_tf=False,
         )
-        self.document_vectors = self.vectorizer.fit_transform(
-            f"{document.judul} {document.isi}" for document in self.documents
-        )
+        texts = [f"{document.judul} {document.isi}" for document in self.documents]
+        self.document_tokens = [set(tokenize(text)) for text in texts]
+        self.document_vectors = self.vectorizer.fit_transform(texts)
+        self.guides: dict[frozenset[str], int] = {}
+        for index, document in enumerate(self.documents):
+            for phrase in document.padanan_pertanyaan.split("|"):
+                key = frozenset(tokenize(phrase))
+                if key:
+                    if self.guides.setdefault(key, index) != index:
+                        raise ValueError(f"Padanan pertanyaan dipakai pada dua dokumen: {phrase}")
 
     def query_weights(self, query: str) -> dict[str, float]:
         query_vector = self.vectorizer.transform([query])
@@ -54,14 +67,23 @@ class SearchEngine:
         }
 
     def search(self, query: str, limit: int = 5) -> list[SearchHit]:
+        query_tokens = set(tokenize(query))
+        if not query_tokens or query_tokens & UNSUPPORTED_QUERY_TERMS or limit <= 0:
+            return []
         query_vector = self.vectorizer.transform([query])
-        if query_vector.nnz == 0 or limit <= 0:
+        guided_index = self.guides.get(frozenset(query_tokens))
+        if query_vector.nnz == 0 and guided_index is None:
             return []
         scores = cosine_similarity(query_vector, self.document_vectors)[0]
+        if guided_index is not None:
+            return [SearchHit(self.documents[guided_index], float(scores[guided_index]), guided=True)]
         hits = [
             SearchHit(document, float(score))
-            for document, score in zip(self.documents, scores, strict=True)
-            if score > 0
+            for document, tokens, score in zip(
+                self.documents, self.document_tokens, scores, strict=True
+            )
+            if score >= MIN_COSINE_SCORE
+            and len(query_tokens & tokens) / len(query_tokens) >= MIN_QUERY_COVERAGE
         ]
         hits.sort(key=lambda hit: (-hit.score, hit.document.id))
         return hits[:limit]

@@ -18,6 +18,16 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(engine.search("   "), [])
         self.assertEqual(engine.search("termometer"), [])
 
+    def test_shared_word_alone_does_not_answer_an_unrelated_query(self):
+        engine = SearchEngine([document("D001", "jadwal wawancara")])
+        self.assertEqual(engine.search("jadwal pertandingan sepak bola"), [])
+
+    def test_pending_policy_and_other_school_levels_use_fallback(self):
+        engine = SearchEngine([document("D001", "program unggulan"),
+                               document("D002", "cara daftar Kota Madiun")])
+        self.assertEqual(engine.search("gelombang pendaftaran berikutnya"), [])
+        self.assertEqual(engine.search("cara daftar SMP Kota Madiun"), [])
+
     def test_query_weights_use_the_fitted_vocabulary(self):
         engine = SearchEngine([document("D001", "unggah berkas")])
         self.assertEqual(engine.query_weights("kirim unggah dan"), {"unggah": 1.0})
@@ -36,7 +46,7 @@ class SearchTest(unittest.TestCase):
         hits = engine.search("unggah")
         self.assertEqual([hit.document.id for hit in hits], ["D002", "D001"])
         idf_unggah = 1 + math.log(4 / 3)
-        idf_berkas = 1 + math.log(2)
+        idf_dokumen = 1 + math.log(2)
         self.assertAlmostEqual(hits[0].score, 1, delta=1e-9)
-        self.assertAlmostEqual(hits[1].score, idf_unggah / math.hypot(idf_unggah, idf_berkas),
+        self.assertAlmostEqual(hits[1].score, idf_unggah / math.hypot(idf_unggah, idf_dokumen),
                                delta=1e-9)
