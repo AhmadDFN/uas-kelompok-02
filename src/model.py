@@ -45,6 +45,14 @@ class SearchEngine:
             f"{document.judul} {document.isi}" for document in self.documents
         )
 
+    def query_weights(self, query: str) -> dict[str, float]:
+        query_vector = self.vectorizer.transform([query])
+        feature_names = self.vectorizer.get_feature_names_out()
+        return {
+            str(feature_names[index]): float(weight)
+            for index, weight in zip(query_vector.indices, query_vector.data, strict=True)
+        }
+
     def search(self, query: str, limit: int = 5) -> list[SearchHit]:
         query_vector = self.vectorizer.transform([query])
         if query_vector.nnz == 0 or limit <= 0:

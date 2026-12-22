@@ -91,6 +91,8 @@ python -m venv .venv
 
 Buka alamat lokal yang ditampilkan, misalnya `http://127.0.0.1:8501`. Masukkan **syarat KK akta** dan klik **Cari**. Hasil yang diharapkan pada korpus ini adalah **Persiapan Kartu Keluarga dan akta**, dengan skor sekitar **0,4395** dan status **Simulasi**.
 
+Panel **Lihat proses pencarian** menampilkan token setelah preprocessing dan bobot TF-IDF kueri setelah normalisasi. Skor Cosine Similarity ditampilkan pada setiap hasil.
+
 Jalankan pemeriksaan dan buat ulang hasil evaluasi dengan perintah berikut.
 
 ```powershell
@@ -122,6 +124,8 @@ Confusion matrix menghitung keputusan pada setiap pasangan kueri dan dokumen kor
 ![Skor ranking dan metrik evaluasi pencarian](results/visualisasi.png)
 
 ### Bukti eksekusi Streamlit
+
+Pada livetest lokal di Chrome, urutan dan skor yang tampil untuk seluruh 15 kueri cocok dengan CSV hasil prediksi. Masukan kosong juga menampilkan pesan untuk mengisi kueri. Tangkapan layar di bawah mewakili tiga skenario pengujian.
 
 | Skenario | Kueri | Bukti |
 | --- | --- | --- |

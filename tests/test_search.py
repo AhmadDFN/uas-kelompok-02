@@ -18,6 +18,11 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(engine.search("   "), [])
         self.assertEqual(engine.search("termometer"), [])
 
+    def test_query_weights_use_the_fitted_vocabulary(self):
+        engine = SearchEngine([document("D001", "unggah berkas")])
+        self.assertEqual(engine.query_weights("kirim unggah dan"), {"unggah": 1.0})
+        self.assertEqual(engine.query_weights("kirim"), {})
+
     def test_rank_ignores_zero_and_breaks_ties_by_id(self):
         engine = SearchEngine([document("D002", "unggah"), document("D001", "unggah"),
                                document("D003", "jadwal")])
